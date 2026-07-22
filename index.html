@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ディーラーのシフト調整・人員配置業務をCodexで効率化する改善アクションプラン" />
+  <title>業務改善アクションプラン｜シフト調整・人員配置</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #667085;
+      --line: #dbe3ef;
+      --primary: #2f6fed;
+      --primary-soft: #eaf1ff;
+      --accent: #7c3aed;
+      --green: #159a68;
+      --green-soft: #e8f7f1;
+      --orange: #e98b2a;
+      --orange-soft: #fff4e8;
+      --red: #d14343;
+      --red-soft: #fff0f0;
+      --shadow: 0 14px 36px rgba(31, 41, 55, 0.08);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(47, 111, 237, 0.10), transparent 28%),
+        linear-gradient(180deg, #fbfcff 0%, var(--bg) 100%);
+      line-height: 1.8;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding: 72px 0 52px;
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      padding: 56px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #1f57c8 0%, #2f6fed 48%, #7c3aed 100%);
+      color: white;
+      box-shadow: 0 24px 56px rgba(47, 111, 237, 0.24);
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      right: -100px;
+      top: -120px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 8px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    h1 {
+      max-width: 820px;
+      margin: 0 0 18px;
+      font-size: clamp(34px, 6vw, 62px);
+      line-height: 1.18;
+      letter-spacing: -0.035em;
+    }
+
+    .hero p {
+      max-width: 820px;
+      margin: 0;
+      font-size: clamp(16px, 2vw, 20px);
+      opacity: 0.92;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .hero-meta span {
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    section {
+      padding: 26px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.35;
+    }
+
+    .section-kicker {
+      margin-bottom: 8px;
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .section-lead {
+      max-width: 720px;
+      margin: 8px 0 0;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .card {
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .number {
+      display: inline-grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 16px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .problem {
+      border-top: 5px solid var(--red);
+    }
+
+    .cause {
+      border-top: 5px solid var(--orange);
+    }
+
+    .solution {
+      border-top: 5px solid var(--green);
+    }
+
+    .workstream {
+      position: relative;
+      padding-left: 72px;
+    }
+
+    .workstream .icon {
+      position: absolute;
+      left: 24px;
+      top: 24px;
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      font-size: 18px;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .flow-box {
+      padding: 28px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .flow-box.before {
+      background: linear-gradient(180deg, #fff 0%, var(--red-soft) 100%);
+    }
+
+    .flow-box.after {
+      background: linear-gradient(180deg, #fff 0%, var(--green-soft) 100%);
+    }
+
+    .flow-arrow {
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      font-size: 34px;
+      font-weight: 900;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 12px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .checklist li {
+      position: relative;
+      padding-left: 30px;
+      color: var(--muted);
+    }
+
+    .checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      display: grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 18px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 21px;
+      top: 18px;
+      bottom: 18px;
+      width: 2px;
+      background: var(--line);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 22px 24px 22px 72px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card);
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 10px;
+      top: 24px;
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border: 5px solid var(--primary-soft);
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .timeline-item strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--primary);
+    }
+
+    .metric {
+      text-align: center;
+    }
+
+    .metric-value {
+      display: block;
+      margin-bottom: 8px;
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .metric-label {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .quote {
+      padding: 34px;
+      border-left: 6px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      background: linear-gradient(90deg, #f5efff 0%, #ffffff 100%);
+      font-size: 20px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+
+    footer {
+      padding: 56px 0 72px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-card {
+        padding: 36px 26px;
+      }
+
+      .grid-2,
+      .grid-3,
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+
+      .flow {
+        grid-template-columns: 1fr;
+      }
+
+      .flow-arrow {
+        transform: rotate(90deg);
+      }
+
+      .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        width: min(100% - 20px, 1120px);
+      }
+
+      .hero {
+        padding-top: 20px;
+      }
+
+      .card,
+      .flow-box {
+        padding: 22px;
+      }
+
+      .workstream {
+        padding-left: 22px;
+        padding-top: 72px;
+      }
+
+      .workstream .icon {
+        left: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <div class="eyebrow">業務改善アクションプラン</div>
+        <h1>ディーラーのシフト調整・人員配置を、もっと早く、ミスなく、分かりやすく</h1>
+        <p>
+          JOPT運営で行っているシフト調整、LINE対応、当日のピット運営、
+          Googleスプレッドシート管理を整理し、Codexを使って効率化するプランです。
+        </p>
+        <div class="hero-meta">
+          <span>対象業務：イベント運営</span>
+          <span>活用ツール：Codex</span>
+          <span>目的：属人化・ミス・作業時間の削減</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Current Work</div>
+            <h2 class="section-title">現在担当している4つの業務</h2>
+            <p class="section-lead">
+              それぞれ別の業務に見えますが、実際にはすべて人員配置につながっています。
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-4">
+          <article class="card workstream">
+            <div class="icon">📅</div>
+            <h3>シフト調整</h3>
+            <p>勤務可能時間、経験、担当ゲーム、勤務時間の上限を確認しながらシフトを作成・修正する。</p>
+          </article>
+
+          <article class="card workstream">
+            <div class="icon">💬</div>
+            <h3>LINE対応</h3>
+            <p>追加募集、勤務変更、キャンセル、遅刻や欠勤、個別質問への返信を行う。</p>
+          </article>
+
+          <article class="card workstream">
+            <div class="icon">🎪</div>
+            <h3>当日のピット運営</h3>
+            <p>来場状況や卓数、休憩、体調不良などに応じて、その場で人員配置を変更する。</p>
+          </article>
+
+          <article class="card workstream">
+            <div class="icon">📊</div>
+            <h3>スプレッドシート管理</h3>
+            <p>応募者情報、勤務時間、人員数、休憩状況などをGoogleスプレッドシートで管理する。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Problems</div>
+            <h2 class="section-title">特に時間がかかっている理由</h2>
+          </div>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="card problem">
+            <div class="number">01</div>
+            <h3>情報が分散している</h3>
+            <p>
+              Googleフォーム、スプレッドシート、LINE、会場の進行状況など、
+              必要な情報が複数の場所に分かれている。
+            </p>
+          </article>
+
+          <article class="card problem">
+            <div class="number">02</div>
+            <h3>判断が経験に依存している</h3>
+            <p>
+              誰をどの時間帯やポジションに置くかという判断が、
+              担当者の経験や記憶に頼っている。
+            </p>
+          </article>
+
+          <article class="card problem">
+            <div class="number">03</div>
+            <h3>同じ作業を繰り返している</h3>
+            <p>
+              勤務時間の集計、不足時間帯の確認、LINE文章の作成など、
+              似た作業を何度も手作業で行っている。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Thinking Framework</div>
+            <h2 class="section-title">思考の型で整理した根本原因</h2>
+          </div>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="card cause">
+            <h3>現状</h3>
+            <p>変更のたびに複数の画面を開き、情報を照合してから手作業で修正している。</p>
+          </article>
+
+          <article class="card cause">
+            <h3>原因</h3>
+            <p>情報の一元化、判断基準の言語化、定型作業の自動化ができていない。</p>
+          </article>
+
+          <article class="card cause">
+            <h3>改善方針</h3>
+            <p>AIに任せられる作業と、人が判断すべき作業を分ける。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Before / After</div>
+            <h2 class="section-title">改善前と改善後のイメージ</h2>
+          </div>
+        </div>
+
+        <div class="flow">
+          <div class="flow-box before">
+            <h3>改善前</h3>
+            <ul class="checklist">
+              <li>応募内容とシフト表を手作業で照合</li>
+              <li>不足時間帯を目視で確認</li>
+              <li>勤務時間を一人ずつ計算</li>
+              <li>追加募集文や返信文を毎回作成</li>
+              <li>判断基準が担当者の頭の中にある</li>
+            </ul>
+          </div>
+
+          <div class="flow-arrow">→</div>
+
+          <div class="flow-box after">
+            <h3>改善後</h3>
+            <ul class="checklist">
+              <li>必要情報を一つのシートに集約</li>
+              <li>不足時間帯を自動で抽出</li>
+              <li>勤務時間や条件違反を自動チェック</li>
+              <li>CodexがLINE文面の下書きを作成</li>
+              <li>配置ルールを見える化して共有</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Codex Plan</div>
+            <h2 class="section-title">Codexに任せる作業</h2>
+            <p class="section-lead">
+              最終判断までAIに任せるのではなく、時間がかかる準備作業を中心に効率化します。
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <article class="card solution">
+            <h3>AIに任せる作業</h3>
+            <ul class="checklist">
+              <li>勤務時間の自動集計</li>
+              <li>不足時間帯の抽出</li>
+              <li>長時間勤務や条件違反のチェック</li>
+              <li>追加募集文・個別返信文の作成</li>
+              <li>業務フローやマニュアルのHTML化</li>
+            </ul>
+          </article>
+
+          <article class="card solution">
+            <h3>人が判断する作業</h3>
+            <ul class="checklist">
+              <li>誰をどのポジションに配置するか</li>
+              <li>スタッフの経験や体調を踏まえた判断</li>
+              <li>会場の状況に応じた緊急対応</li>
+              <li>最終的なシフト確定</li>
+              <li>スタッフへの配慮が必要な連絡</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Action Plan</div>
+            <h2 class="section-title">改善アクションプラン</h2>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <strong>STEP 1｜業務を細かく分解する</strong>
+            現在のシフト作成、LINE対応、ピット運営、シート管理の流れを書き出す。
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <strong>STEP 2｜判断基準をルール化する</strong>
+            勤務時間上限、経験、担当可能ゲーム、休憩、必要人数などを整理する。
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <strong>STEP 3｜Codexで自動化する</strong>
+            不足時間帯の抽出、勤務時間集計、条件チェック、LINE文案作成の仕組みを作る。
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <strong>STEP 4｜小さいイベントでテストする</strong>
+            実際の運用で使い、誤判定や使いづらい部分を修正する。
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <strong>STEP 5｜チームで共有する</strong>
+            HTMLや簡単なマニュアルにまとめ、担当者が変わっても使える形にする。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Goal</div>
+            <h2 class="section-title">目指す状態</h2>
+          </div>
+        </div>
+
+        <div class="grid grid-4">
+          <div class="card metric">
+            <span class="metric-value">削減</span>
+            <span class="metric-label">シフト確認・集計にかかる時間</span>
+          </div>
+          <div class="card metric">
+            <span class="metric-value">減少</span>
+            <span class="metric-label">転記ミス・確認漏れ</span>
+          </div>
+          <div class="card metric">
+            <span class="metric-value">共有</span>
+            <span class="metric-label">配置ルールと判断基準</span>
+          </div>
+          <div class="card metric">
+            <span class="metric-value">集中</span>
+            <span class="metric-label">人にしかできない最終判断</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="quote">
+          AIに全部任せるのではなく、準備や繰り返し作業を任せることで、
+          人はイベント全体を見ることや、その場で必要な判断に集中できるようにしたい。
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      業務改善アクションプラン｜Codex活用課題
+    </div>
+  </footer>
+</body>
+</html>
